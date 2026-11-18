@@ -1,9 +1,11 @@
 package filter;
 
 import model.AdminMenu;
-import model.AdminMenuDAO;
+
 import java.io.IOException;
 import java.util.List;
+
+import dao.AdminMenuDAO;
 import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebFilter;
 

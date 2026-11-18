@@ -1,6 +1,8 @@
-package model;
+package dao;
 
 import context.DBContext;
+import model.TaiSan;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

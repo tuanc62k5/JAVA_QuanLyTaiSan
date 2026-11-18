@@ -20,7 +20,7 @@
       <div class="col-12">
         <div class="card">
           <div class="card-body">
-            <h5 class="card-title">Nội dung quản lý tài sản</h5>
+            <h5 class="card-title">Nội dung THỐNG KÊ</h5>
             <p>Chào mừng bạn đến với hệ thống quản lý tài sản.</p>
           </div>
         </div>

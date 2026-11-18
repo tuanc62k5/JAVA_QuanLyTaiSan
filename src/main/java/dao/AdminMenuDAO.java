@@ -1,6 +1,8 @@
-package model;
+package dao;
 
 import context.DBContext;
+import model.AdminMenu;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

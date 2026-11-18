@@ -1,8 +1,10 @@
 package controller;
 
 import model.TaiKhoan;
-import model.TaiKhoanDAO;
+
 import java.io.IOException;
+
+import dao.TaiKhoanDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
