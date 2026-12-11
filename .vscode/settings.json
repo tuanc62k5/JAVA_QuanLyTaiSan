@@ -1,0 +1,34 @@
+{
+    "files.encoding": "utf8",
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-25",
+            "path": "C:/Users/tranmanhlinh/AppData/Local/Programs/Java/jdk-25.0.5+8",
+            "default": true
+        }
+    ],
+    "java.debug.settings.hotCodeReplace": "auto",
+    "maven.executable.path": "C:/apache-maven-3.10.0/bin/mvn.cmd",
+    "maven.terminal.customEnv": [
+        {
+            "environmentVariable": "JAVA_HOME",
+            "value": "C:/Users/tranmanhlinh/AppData/Local/Programs/Java/jdk-25.0.5+8"
+        }
+    ],
+    "terminal.integrated.env.windows": {
+        "JAVA_HOME": "C:/Users/tranmanhlinh/AppData/Local/Programs/Java/jdk-25.0.5+8",
+        "PATH": "C:/Users/tranmanhlinh/AppData/Local/Programs/Java/jdk-25.0.5+8/bin;${env:PATH}"
+    },
+    "files.exclude": {
+        "**/.classpath": true,
+        "**/.project": true,
+        "**/.settings": true,
+        "**/build": true
+    },
+    "search.exclude": {
+        "target": true,
+        ".local": true,
+        "src/main/webapp/assets/vendor": true
+    }
+}

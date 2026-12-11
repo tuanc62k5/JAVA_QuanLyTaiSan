@@ -1,0 +1,42 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Java: build WAR",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/dev.ps1", "build"],
+            "group": {"kind": "build", "isDefault": true},
+            "problemMatcher": [],
+            "presentation": {"reveal": "always", "panel": "shared"}
+        },
+        {
+            "label": "Tomcat: run",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/dev.ps1", "run"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Tomcat: debug",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/dev.ps1", "debug"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Tomcat: stop",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/dev.ps1", "stop"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Java: check environment",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/scripts/dev.ps1", "check"],
+            "problemMatcher": []
+        }
+    ]
+}
