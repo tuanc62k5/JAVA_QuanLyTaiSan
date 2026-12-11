@@ -1,9 +1,11 @@
 package controller;
 
 import model.TaiSan;
-import model.TaiSanDAO;
+
 import java.io.IOException;
 import java.util.List;
+
+import dao.TaiSanDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
