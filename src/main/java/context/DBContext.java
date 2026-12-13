@@ -23,7 +23,7 @@ public class DBContext {
         }
 
         String url = setting("DB_URL", config, "db.url",
-                "jdbc:mysql://127.0.0.1:3306/quanlytaisan1?useSSL=false&serverTimezone=UTC&characterEncoding=UTF-8");
+                "jdbc:mysql://127.0.0.1:3306/quanlytaisan1?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8");
         String username = setting("DB_USER", config, "db.username", "root");
         String password = setting("DB_PASSWORD", config, "db.password", "");
         

@@ -23,6 +23,19 @@
             <version>5.0.0</version>
             <scope>provided</scope>
         </dependency>
+        <!-- JSP validation in Eclipse also needs the APIs supplied by Tomcat. -->
+        <dependency>
+            <groupId>jakarta.servlet.jsp</groupId>
+            <artifactId>jakarta.servlet.jsp-api</artifactId>
+            <version>3.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.el</groupId>
+            <artifactId>jakarta.el-api</artifactId>
+            <version>4.0.0</version>
+            <scope>provided</scope>
+        </dependency>
         <!-- Keep the same library versions as the existing Eclipse project. -->
         <dependency>
             <groupId>jakarta.servlet.jsp.jstl</groupId>
