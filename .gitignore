@@ -1,4 +1,7 @@
 /target/
 /build/
+/.vs/
+*.class
 /.local/
 *.log
+/src/test/

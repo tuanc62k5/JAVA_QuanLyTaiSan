@@ -109,6 +109,12 @@ class PhongBanCrudCheck {
             var createPage = get(admin, "/admin/phongban?action=create");
             check(createPage.statusCode() == 200 && createPage.body().contains("Thêm phòng ban mới"), "Create form renders");
             String csrf = token(createPage.body());
+            check(post(admin, Map.of("action", "edit", "pbId", "bad", "csrfToken", csrf)).statusCode() == 400,
+                    "Malformed edit ID rejected without null unboxing");
+            check(post(admin, Map.of("action", "delete", "pbId", "bad", "csrfToken", csrf)).statusCode() == 400,
+                    "Malformed delete ID rejected without null unboxing");
+            check(post(admin, Map.of("action", "edit", "csrfToken", csrf)).statusCode() == 400,
+                    "Missing edit ID rejected without null unboxing");
             var form = new LinkedHashMap<>(Map.of("action", "create", "csrfToken", csrf,
                     "maPhongBan", code, "tenPhongBan", "<b>Phòng thử nghiệm & kiểm tra</b>",
                     "diaChi", "Tầng 3, tòa nhà thử nghiệm", "soDienThoai", "0901234567",
