@@ -1,0 +1,18 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ include file="top.jspf" %>
+<div class="row g-4"><div class="col-xl-8"><section class="card"><div class="card-body pt-4">
+ <h2 class="h5 mb-4">Thông tin đợt kiểm kê</h2>
+ <form method="post" action="${kkUrl}" class="row g-3">
+  <input type="hidden" name="action" value="save"><input type="hidden" name="id" value="${form.id}"><input type="hidden" name="version" value="${form.version}">
+  <input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.kiemKeCsrf}' />"><input type="hidden" name="requestKey" value="<c:out value='${form.requestKey}' />">
+  <div class="col-12"><label for="name" class="form-label">Tên đợt <span class="text-danger">*</span></label><input id="name" name="name" class="form-control" maxlength="200" required value="<c:out value='${form.tenDot}' />" placeholder="Ví dụ: Kiểm kê phòng Kế toán cuối năm"></div>
+  <div class="col-md-6"><label for="scope" class="form-label">Phạm vi</label><select id="scope" name="scope" class="form-select"><option value="PhongBan" ${form.phamVi == 'PhongBan' ? 'selected' : ''}>Theo phòng ban</option><option value="ToanBo" ${form.phamVi == 'ToanBo' ? 'selected' : ''}>Toàn bộ tài sản đang quản lý</option><option value="Kho" ${form.phamVi == 'Kho' ? 'selected' : ''}>Tài sản chưa cấp phát</option></select></div>
+  <div class="col-md-6" id="kk-department"><label for="dept" class="form-label">Phòng ban <span class="text-danger">*</span></label><select id="dept" name="dept" class="form-select"><option value="">Chọn phòng ban</option><c:forEach var="b" items="${departments}"><option value="${b.PB_ID}" ${form.phongBanId == b.PB_ID ? 'selected' : ''} ${b.PB_TrangThai == 0 ? 'disabled' : ''}><c:out value="${b.PB_TenPhongBan}" />${b.PB_TrangThai == 0 ? ' (ngừng hoạt động)' : ''}</option></c:forEach></select></div>
+  <div class="col-md-6"><label for="date" class="form-label">Ngày kiểm kê <span class="text-danger">*</span></label><input id="date" name="date" type="date" class="form-control" required value="<c:out value='${form.ngayKiemKe}' />"></div>
+  <div class="col-md-6"><label for="end" class="form-label">Ngày kết thúc dự kiến</label><input id="end" name="end" type="date" class="form-control" value="<c:out value='${form.ngayKetThuc}' />"></div>
+  <div class="col-12"><label for="inspector" class="form-label">Người kiểm kê <span class="text-danger">*</span></label><select id="inspector" name="inspector" class="form-select" required><option value="">Chọn người kiểm kê</option><c:forEach var="n" items="${people}"><option value="${n.TK_ID}" ${form.nguoiKiemKeId == n.TK_ID ? 'selected' : ''} ${n.TK_TrangThai == 0 ? 'disabled' : ''}><c:out value="${n.TK_HoTen}" /> (#${n.TK_ID})${n.TK_TrangThai == 0 ? ' (đã khóa)' : ''}</option></c:forEach></select></div>
+  <div class="col-12"><label for="notes" class="form-label">Ghi chú</label><textarea id="notes" name="notes" class="form-control" rows="4" maxlength="4000"><c:out value="${form.ghiChu}" /></textarea></div>
+  <div class="col-12 d-flex gap-2 mt-4"><button class="btn btn-primary">Lưu đợt nháp</button><a class="btn btn-outline-secondary" href="${kkUrl}">Quay lại</a></div>
+ </form>
+</div></section></div><aside class="col-xl-4"><div class="card kk-guide"><div class="card-body pt-4"><h2 class="h5">Quy trình kiểm kê</h2><ol><li>Lập đợt và chọn phạm vi.</li><li>Bắt đầu để chốt danh sách tài sản.</li><li>Kiểm tra thực tế từng tài sản.</li><li>Đối soát sai lệch, bổ sung căn cứ.</li><li>Gửi duyệt và theo dõi xử lý.</li></ol><p class="text-muted">Phạm vi phòng ban lấy từ hồ sơ cấp phát. Hồ sơ cũ chưa xác minh sẽ được đánh dấu để đối soát. Chọn toàn bộ khi cần rà soát cả tài sản chưa rõ người giữ.</p></div></div></aside></div>
+<%@ include file="bottom.jspf" %>

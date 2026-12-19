@@ -1,0 +1,4 @@
+<%@ page pageEncoding="UTF-8" %>
+<input type="hidden" name="csrfToken" value="<c:out value='${sessionScope.kiemKeCsrf}' />">
+<input type="hidden" name="requestKey" value="<c:out value='${requestKey}' />">
+<input type="hidden" name="id" value="${receipt.KK_ID}">
