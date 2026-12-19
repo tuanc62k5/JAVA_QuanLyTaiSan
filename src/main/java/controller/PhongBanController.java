@@ -109,7 +109,7 @@ public class PhongBanController extends HttpServlet {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Thao tác không hợp lệ.");
             return;
         }
-        Integer id = "create".equals(action) ? 0 : parseId(request.getParameter("pbId"));
+        Integer id = "create".equals(action) ? Integer.valueOf(0) : parseId(request.getParameter("pbId"));
         if (id == null) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Mã định danh phòng ban không hợp lệ.");
             return;

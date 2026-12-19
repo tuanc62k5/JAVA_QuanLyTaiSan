@@ -30,7 +30,16 @@ public class LoginController extends HttpServlet {
         String user = request.getParameter("username");
         String pass = request.getParameter("password");
 
-        TaiKhoan acc = taiKhoanDAO.checkLogin(user, pass);
+        TaiKhoan acc;
+        try {
+            acc = taiKhoanDAO.checkLogin(user, pass);
+        } catch (Exception exception) {
+            log("Không thể kết nối cơ sở dữ liệu khi đăng nhập", exception);
+            response.setStatus(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
+            request.setAttribute("error", "Không thể kết nối cơ sở dữ liệu. Vui lòng kiểm tra MySQL và cấu hình kết nối.");
+            request.getRequestDispatcher("/login.jsp").forward(request, response);
+            return;
+        }
 
         if (acc == null) {
             request.setAttribute("error", "Sai tên đăng nhập, mật khẩu hoặc tài khoản đã bị khóa!");
@@ -38,6 +47,8 @@ public class LoginController extends HttpServlet {
         } else {
             HttpSession session = request.getSession();
             session.setAttribute("account", acc);
+            // JSP nhân viên dùng tên taiKhoan; giữ account cho các filter/controller hiện có.
+            session.setAttribute("taiKhoan", acc);
 
             String role = acc.getVaiTro();
             if ("Admin".equalsIgnoreCase(role)) {

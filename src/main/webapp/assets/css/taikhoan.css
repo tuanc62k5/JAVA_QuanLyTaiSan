@@ -1,0 +1,186 @@
+#main.account-page {
+  --account-blue: #2563eb;
+  --account-text: #0f172a;
+  --account-muted: #64748b;
+  --account-border: #e2e8f0;
+  padding: 24px 28px;
+  min-height: calc(100vh - 120px);
+  background: #f5f7fb;
+  color: var(--account-text);
+  font-size: 14px;
+}
+.account-page .account-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.account-page .pagetitle h1 {
+  color: var(--account-text);
+  font-size: clamp(25px, 2.3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -.5px;
+}
+.account-page .breadcrumb { margin: 5px 0 0; }
+.account-page .breadcrumb a, .account-page .breadcrumb .active { color: var(--account-muted); }
+.account-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.account-metric, .account-page .card {
+  background: #fff;
+  border: 1px solid var(--account-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(15 23 42 / 4%);
+}
+.account-metric {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 18px;
+  color: #475569;
+  font-weight: 600;
+}
+.account-metric > i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: var(--account-blue);
+  font-size: 26px;
+}
+.account-metric-active > i { background: #ecfdf5; color: #047857; }
+.account-metric-locked > i { background: #fef2f2; color: #b91c1c; }
+.account-metric strong { display: block; color: var(--account-text); font-size: 30px; line-height: 1.2; }
+.account-page .card-body { padding: 0 16px 16px; }
+.account-page .card-title {
+  font-size: 23px;
+  font-weight: 700;
+  padding: 16px 0 10px;
+  margin: 0;
+  color: var(--account-text);
+}
+.account-filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+.account-search { flex: 2 1 220px; min-width: 0; }
+.account-filter { flex: 1 1 135px; min-width: 0; }
+.account-department { flex: 1.2 1 150px; min-width: 0; }
+.account-filter-actions, .account-form-actions { display: flex; gap: 8px; }
+.account-filter-actions .btn { white-space: nowrap; }
+.account-search-input { position: relative; }
+.account-search-input > i { position: absolute; left: 12px; top: 10px; color: var(--account-muted); pointer-events: none; }
+.account-search-input input { padding-left: 34px; }
+.account-page .form-label { font-weight: 600; margin-bottom: 5px; }
+.account-page .form-control,
+.account-page .form-select,
+.account-page .dataTable-selector {
+  min-height: 38px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: var(--account-text);
+  font-size: 14px;
+}
+.account-page .btn { border-radius: 8px; font-size: 14px; }
+.account-page .btn-primary { background: var(--account-blue); border-color: var(--account-blue); }
+.account-page .btn-primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+.account-page .account-add { padding: 10px 17px; font-weight: 600; }
+.account-page :is(a, button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--account-blue);
+  outline-offset: 2px;
+}
+.account-table-scroll { position: relative; }
+.account-page .account-table-enhanced { overflow: visible; }
+.account-page .dataTable-container { position: relative; overflow-x: auto; }
+.account-page .account-table {
+  table-layout: fixed;
+  min-width: 965px;
+  width: 100%;
+  font-size: 13px;
+  margin: 0;
+}
+.account-table th { background: #edf2f9; color: var(--account-text); white-space: nowrap; }
+.account-table th:nth-child(1) { width: 4%; }
+.account-table th:nth-child(2) { width: 15%; }
+.account-table th:nth-child(3) { width: 20%; }
+.account-table th:nth-child(4) { width: 11%; }
+.account-table th:nth-child(5) { width: 15%; }
+.account-table th:nth-child(6) { width: 13%; }
+.account-table th:nth-child(7) { width: 9%; }
+.account-table th:nth-child(8) { width: 13%; }
+.account-page .account-table td {
+  height: 64px;
+  vertical-align: middle;
+  border-color: var(--account-border);
+}
+.account-page .account-table tr:hover > td { background: #f8faff; --bs-table-accent-bg: #f8faff; }
+.account-identity { display: flex; align-items: center; gap: 5px; }
+.account-clip { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-table small { display: block; color: var(--account-muted); font-size: 12px; margin-top: 3px; }
+.account-self { color: #075985; background: #e0f2fe; flex-shrink: 0; }
+.account-badge {
+  display: inline-block;
+  background: #edf2f7;
+  color: #334155;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 7px;
+  padding: 4px 7px;
+  white-space: nowrap;
+}
+.account-role-admin { background: #dbeafe; color: #1d4ed8; }
+.account-status-active { background: #dcfce7; color: #166534; }
+.account-status-locked { background: #fee2e2; color: #991b1b; }
+.account-status::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 5px; }
+.account-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.account-actions { display: flex; align-items: center; gap: 5px; }
+.account-actions form { margin: 0; }
+.account-actions .btn { width: 32px; height: 32px; padding: 4px; display: inline-grid; place-items: center; }
+.account-actions .account-lock { color: #9a3412; border-color: #fdba74; }
+.account-actions .account-lock:hover { background: #fff7ed; }
+.account-page .account-empty { padding: 40px 12px; text-align: center; color: var(--account-muted); }
+.account-page .dataTable-top, .account-page .dataTable-bottom { padding: 10px 0; }
+.account-page .dataTable-top { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.account-result-count { padding-right: 16px; border-right: 1px solid var(--account-border); }
+.account-page .dataTable-selector { margin-right: 4px; min-height: 32px; }
+.account-page .dataTable-info { color: #475569; }
+.account-page .dataTable-pagination a,
+.account-page .dataTable-pagination button,
+.account-page .account-current-page {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--account-border);
+  border-radius: 7px;
+}
+.account-page .dataTable-pagination button:disabled { background: #fff; color: #64748b; }
+.account-page .dataTable-pagination .active a,
+.account-page .account-current-page { background: var(--account-blue); color: #fff; }
+.account-form-page .card { max-width: 960px; }
+.account-form-page .card-body { padding: 0 24px 24px; }
+.account-form-actions { border-top: 1px solid var(--account-border); padding-top: 16px; }
+.account-page .modal-content { border: 1px solid var(--account-border); border-radius: 12px; box-shadow: 0 12px 36px rgb(15 23 42 / 14%); }
+.account-page .modal-body { overflow-wrap: anywhere; }
+@media (max-width: 1390px) {
+  #main.account-page { padding-inline: 20px; }
+  .account-page .card-body { padding-inline: 12px; }
+}
+@media (max-width: 650px) {
+  #main.account-page { padding: 18px 14px; }
+  .account-metrics { grid-template-columns: 1fr; gap: 8px; }
+  .account-metric { padding: 10px 14px; }
+  .account-search { flex-basis: 100%; }
+  .account-filter-actions { flex-wrap: wrap; }
+}

@@ -1,5 +1,7 @@
 package model;
 
+import java.sql.Timestamp;
+
 public class TaiKhoan {
     private int tkId;
     private String tenDangNhap;
@@ -10,6 +12,8 @@ public class TaiKhoan {
     private String vaiTro;
     private int trangThai;
     private Integer pbId;
+    private String tenPhongBan;
+    private Timestamp ngayTao;
 
     public TaiKhoan() {}
 
@@ -52,4 +56,10 @@ public class TaiKhoan {
 
     public Integer getPbId() { return pbId; }
     public void setPbId(Integer pbId) { this.pbId = pbId; }
+
+    public String getTenPhongBan() { return tenPhongBan; }
+    public void setTenPhongBan(String tenPhongBan) { this.tenPhongBan = tenPhongBan; }
+
+    public Timestamp getNgayTao() { return ngayTao; }
+    public void setNgayTao(Timestamp ngayTao) { this.ngayTao = ngayTao; }
 }

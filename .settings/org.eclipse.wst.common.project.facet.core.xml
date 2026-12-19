@@ -3,7 +3,13 @@
   <fixed facet="wst.jsdt.web"/>
   <fixed facet="jst.web"/>
   <fixed facet="java"/>
+<<<<<<< HEAD
   <installed facet="jst.web" version="5.0"/>
   <installed facet="wst.jsdt.web" version="1.0"/>
   <installed facet="java" version="21"/>
+=======
+  <installed facet="wst.jsdt.web" version="1.0"/>
+  <installed facet="java" version="17"/>
+  <installed facet="jst.web" version="6.0"/>
+>>>>>>> b70547d7841ab158c996b19d000c84c198f0a7b5
 </faceted-project>
