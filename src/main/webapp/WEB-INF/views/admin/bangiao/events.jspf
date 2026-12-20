@@ -1,2 +1,31 @@
-<%@ page pageEncoding="UTF-8" %>
-<ul class="bg-timeline"><c:forEach var="e" items="${events}"><li data-event="<c:out value='${e.SK_Loai}' />"><div class="d-flex justify-content-between flex-wrap gap-2"><strong><c:out value="${labels[e.SK_Loai]}" default="${e.SK_Loai}" /></strong><small><c:out value="${e.SK_ThoiDiemUTC}" /> UTC</small></div><small><c:out value="${e.SK_NguoiThucHienSnapshot}" /> · <a href="${bgUrl}?action=detail&amp;id=${e.CP_ID}"><c:out value="${e.CP_MaPhieu}" /></a></small><p class="mt-2 mb-0"><c:out value="${e.SK_LyDo}" /></p><details class="mt-2"><summary>Giá trị trước / sau</summary><pre><c:out value="${e.SK_Truoc}" /></pre><pre><c:out value="${e.SK_Sau}" /></pre></details></li></c:forEach></ul><c:if test="${empty events}"><p class="text-muted">Chưa có nhật ký được ghi nhận. Không suy diễn lịch sử từ ngày thu hồi trống.</p></c:if>
+<%@ page pageEncoding="UTF-8"%>
+<ul class="bg-timeline">
+	<c:forEach var="e" items="${events}">
+		<li data-event="<c:out value='${e.SK_Loai}' />">
+		<div
+				class="d-flex justify-content-between flex-wrap gap-2">
+				<strong><c:out value="${labels[e.SK_Loai]}"
+						default="${e.SK_Loai}" /></strong><small><c:out
+						value="${e.SK_ThoiDiemUTC}" /> UTC</small>
+			</div>
+			<small><c:out value="${e.SK_NguoiThucHienSnapshot}" /> · <a
+				href="${bgUrl}?action=detail&amp;id=${e.CP_ID}"><c:out
+						value="${e.CP_MaPhieu}" /></a></small>
+		<p class="mt-2 mb-0">
+				<c:out value="${e.SK_LyDo}" />
+			</p>
+			<details class="mt-2">
+				<summary>Giá trị trước / sau</summary>
+				<pre>
+					<c:out value="${e.SK_Truoc}" />
+				</pre>
+				<pre>
+					<c:out value="${e.SK_Sau}" />
+				</pre>
+			</details></li>
+	</c:forEach>
+</ul>
+<c:if test="${empty events}">
+	<p class="text-muted">Chưa có nhật ký được ghi nhận. Không suy diễn
+		lịch sử từ ngày thu hồi trống.</p>
+</c:if>

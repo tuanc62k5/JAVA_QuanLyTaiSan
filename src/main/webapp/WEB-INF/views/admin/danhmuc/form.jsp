@@ -2,8 +2,8 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <c:url var="categoryUrl" value="/admin/danhmuc" />
 <c:set var="editing" value="${dm.dmtsId > 0}" />
-<jsp:include page="/admin/home/header.jsp" />
-<jsp:include page="/admin/home/sidebar.jsp" />
+<jsp:include page="/WEB-INF/views/admin/home/header.jsp" />
+<jsp:include page="/WEB-INF/views/admin/home/sidebar.jsp" />
 
 <main id="main" class="main">
   <div class="pagetitle">
@@ -58,4 +58,4 @@
     </div>
   </section>
 </main>
-<jsp:include page="/admin/home/footer.jsp" />
+<jsp:include page="/WEB-INF/views/admin/home/footer.jsp" />

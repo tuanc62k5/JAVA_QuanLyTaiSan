@@ -19,8 +19,8 @@ import dao.TaiKhoanDAO;
 public class TaiKhoanController extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private static final String CSRF_KEY = "taiKhoanCsrfToken";
-    private static final String LIST_VIEW = "/admin/taikhoan/index.jsp";
-    private static final String FORM_VIEW = "/admin/taikhoan/form.jsp";
+    private static final String LIST_VIEW = "/WEB-INF/views/admin/taikhoan/index.jsp";
+    private static final String FORM_VIEW = "/WEB-INF/views/admin/taikhoan/form.jsp";
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -236,7 +236,9 @@ public class TaiKhoanController extends HttpServlet {
         request.setAttribute("tk", account);
         request.setAttribute("departments", dao.getDepartments(existing == null ? null : existing.getPbId()));
         request.getRequestDispatcher(account.getTkId() > 0
-                ? "/admin/taikhoan/edit.jsp" : "/admin/taikhoan/create.jsp").forward(request, response);
+                ? "/WEB-INF/views/admin/taikhoan/edit.jsp"
+                : "/WEB-INF/views/admin/taikhoan/create.jsp")
+                .forward(request, response);
     }
 
     private List<String> validate(TaiKhoan account, String password, String confirmation,

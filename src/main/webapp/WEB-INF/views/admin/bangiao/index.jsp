@@ -119,9 +119,12 @@
             <select id="sort" name="sort" class="form-select"><option value="newest">Mới nhất</option><option value="oldest" ${filters.sort=='oldest'?'selected':''}>Cũ nhất</option></select>
           </div>
           <div class="col-md-4">
-            <label for="size" class="form-label">Số bản ghi / trang</label>
-            <select name="size" id="size" class="form-select"><c:forEach var="s" items="${[10,20,50]}"><option value="${s}" ${size==s?'selected':''}>${s}</option></c:forEach></select>
-          </div>
+            <label for="size" class="form-label">Số bản ghi / trang</label> <select name="size" id="size" class="form-select">
+							<option value="10" ${size == 10 ? 'selected' : ''}>10</option>
+							<option value="20" ${size == 20 ? 'selected' : ''}>20</option>
+							<option value="50" ${size == 50 ? 'selected' : ''}>50</option>
+						</select>
+					</div>
           <div class="col-12 d-flex flex-wrap gap-3 bg-filter-checks">
             <label><input type="checkbox" name="inactive" value="1" ${filters.inactive=='1'?'checked':''}> Phòng ban ngừng hoạt động</label>
             <label><input type="checkbox" name="locked" value="1" ${filters.locked=='1'?'checked':''}> Người nhận bị khóa</label>

@@ -1,8 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <c:url var="bgUrl" value="/admin/bangiao" />
-<jsp:include page="/admin/home/header.jsp" />
-<jsp:include page="/admin/home/sidebar.jsp" />
+<jsp:include page="/WEB-INF/views/admin/home/header.jsp" />
+<jsp:include page="/WEB-INF/views/admin/home/sidebar.jsp" />
 <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/bangiao.css">
 <main id="main" class="main bg-module">
  <nav aria-label="Đường dẫn" class="bg-breadcrumb">

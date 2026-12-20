@@ -117,4 +117,4 @@
   </section>
   <script src="${pageContext.request.contextPath}/assets/js/thanhly.js"></script>
 </main>
-<jsp:include page="/admin/home/footer.jsp" />
+<jsp:include page="/WEB-INF/views/admin/home/footer.jsp" />

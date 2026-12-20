@@ -1,8 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <c:if test="${empty formTaiKhoan}"><c:redirect url="/admin/taikhoan" /></c:if>
-<%@ include file="/admin/home/header.jsp" %>
-<%@ include file="/admin/home/sidebar.jsp" %>
+<%@ include file="/WEB-INF/views/admin/home/header.jsp" %>
+<%@ include file="/WEB-INF/views/admin/home/sidebar.jsp" %>
 <c:set var="editing" value="${formTaiKhoan.tkId > 0}" />
 <c:set var="ownAccount" value="${editing && formTaiKhoan.tkId == sessionScope.account.tkId}" />
 
@@ -121,4 +121,4 @@
     </section>
 </main>
 
-<%@ include file="/admin/home/footer.jsp" %>
+<%@ include file="/WEB-INF/views/admin/home/footer.jsp" %>

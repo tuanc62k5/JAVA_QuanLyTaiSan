@@ -3,8 +3,8 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <fmt:setLocale value="vi_VN" scope="page" />
 <c:url var="categoryUrl" value="/admin/danhmuc" />
-<jsp:include page="/admin/home/header.jsp" />
-<jsp:include page="/admin/home/sidebar.jsp" />
+<jsp:include page="/WEB-INF/views/admin/home/header.jsp" />
+<jsp:include page="/WEB-INF/views/admin/home/sidebar.jsp" />
 
 <main id="main" class="main">
   <div class="pagetitle">
@@ -100,4 +100,4 @@
     </div>
   </section>
 </main>
-<jsp:include page="/admin/home/footer.jsp" />
+<jsp:include page="/WEB-INF/views/admin/home/footer.jsp" />

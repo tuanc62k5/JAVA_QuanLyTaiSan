@@ -1,4 +1,4 @@
 <%@ page pageEncoding="UTF-8" %>
 </main>
 <script src="${pageContext.request.contextPath}/assets/js/kiemke.js" defer></script>
-<jsp:include page="/admin/home/footer.jsp" />
+<jsp:include page="/WEB-INF/views/admin/home/footer.jsp" />

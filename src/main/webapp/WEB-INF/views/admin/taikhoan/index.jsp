@@ -1,8 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<%@ include file="/admin/home/header.jsp" %>
-<%@ include file="/admin/home/sidebar.jsp" %>
+<%@ include file="/WEB-INF/views/admin/home/header.jsp" %>
+<%@ include file="/WEB-INF/views/admin/home/sidebar.jsp" %>
 
 <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/taikhoan.css">
 <fmt:setLocale value="vi_VN" scope="page" />
@@ -217,4 +217,4 @@
 </main>
 
 <script src="${pageContext.request.contextPath}/assets/js/taikhoan.js" defer></script>
-<%@ include file="/admin/home/footer.jsp" %>
+<%@ include file="/WEB-INF/views/admin/home/footer.jsp" %>

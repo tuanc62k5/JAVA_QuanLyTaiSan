@@ -30,4 +30,4 @@
     </div>
   </section>
 </main>
-<jsp:include page="/admin/home/footer.jsp" />
+<jsp:include page="/WEB-INF/views/admin/home/footer.jsp" />
