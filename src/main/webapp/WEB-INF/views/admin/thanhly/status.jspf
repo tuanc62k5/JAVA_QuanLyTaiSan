@@ -1,0 +1,4 @@
+<%@ page pageEncoding="UTF-8" %>
+<span class="badge ${p.choDuyet ? 'bg-warning text-dark' : p.trangThai == 'DaHuy' ? 'bg-secondary' : 'bg-success'}">
+  <c:out value="${states[p.trangThai]}" default="${p.trangThai}" />
+</span>

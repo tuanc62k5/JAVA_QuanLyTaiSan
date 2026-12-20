@@ -22,6 +22,21 @@ public class TaiSan {
     private String viTri;
     private boolean dangQuanLy;
 
+    private String tenDanhMuc;
+    private String lyDoKhongTheThanhLy;
+
+    public String getTenDanhMuc() { return tenDanhMuc; }
+    public void setTenDanhMuc(String tenDanhMuc) { this.tenDanhMuc = tenDanhMuc; }
+    public String getLyDoKhongTheThanhLy() { return lyDoKhongTheThanhLy; }
+    public void setLyDoKhongTheThanhLy(String lyDo) { lyDoKhongTheThanhLy = lyDo; }
+    public boolean isDaThanhLy() { return "DaThanhLy".equals(trangThai); }
+
+    // Bảng tài sản không có cột Version. Kiểm tra dữ liệu gốc trước khi ghi từ form cũ.
+    public int getVersion() {
+        return java.util.Objects.hash(id, maTaiSan, tenTaiSan, danhMucId, moTa, ngayMua, nguyenGia,
+                hanBaoHanh, tinhTrang, trangThai, ghiChu, serial, viTri, dangQuanLy);
+    }
+
     public TaiSan() {
     }
 

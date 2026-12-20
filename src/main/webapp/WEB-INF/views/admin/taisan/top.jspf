@@ -1,0 +1,37 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<fmt:setLocale value="vi_VN" scope="page" />
+<c:url var="url" value="/admin/taisan" />
+<jsp:include page="/admin/home/header.jsp" />
+<jsp:include page="/admin/home/sidebar.jsp" />
+
+<main id="main" class="main">
+  <div class="pagetitle">
+    <h1><c:out value="${title}" /></h1>
+    <nav aria-label="Đường dẫn">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/admin/home">Trang chủ</a></li>
+        <c:choose>
+          <c:when test="${empty param.action || param.action == 'index'}">
+            <li class="breadcrumb-item active">Danh sách tài sản</li>
+          </c:when>
+          <c:otherwise>
+            <li class="breadcrumb-item"><a href="${url}">Danh sách tài sản</a></li>
+            <li class="breadcrumb-item active"><c:out value="${title}" /></li>
+          </c:otherwise>
+        </c:choose>
+      </ol>
+    </nav>
+  </div>
+  <c:if test="${not empty sessionScope.taiSanSuccess}">
+    <div class="alert alert-success" role="status"><c:out value="${sessionScope.taiSanSuccess}" /></div>
+    <c:remove var="taiSanSuccess" scope="session" />
+  </c:if>
+  <c:if test="${not empty sessionScope.taiSanError}">
+    <div class="alert alert-danger" role="alert"><c:out value="${sessionScope.taiSanError}" /></div>
+    <c:remove var="taiSanError" scope="session" />
+  </c:if>
+  <c:if test="${not empty error}">
+    <div class="alert alert-danger" role="alert"><c:out value="${error}" /></div>
+  </c:if>
