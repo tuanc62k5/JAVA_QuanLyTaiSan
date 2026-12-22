@@ -11,6 +11,10 @@ import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.*;
 
@@ -19,6 +23,9 @@ public class BanGiaoController extends HttpServlet {
     private static final long serialVersionUID=1L;
     private static final String VIEW="/WEB-INF/views/admin/bangiao/";
     private static final Set<String> FILTERS=Set.of("q","type","status","dept","holder","returned","from","to","inactive","locked","review","sort","overdue");
+    private static final ZoneId DISPLAY_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
+    private static final DateTimeFormatter DISPLAY_DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private static final DateTimeFormatter DISPLAY_TIME = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
     private final BanGiaoDAO dao=new BanGiaoDAO();
 
     @Override protected void doGet(HttpServletRequest req,HttpServletResponse res) throws ServletException,IOException {
@@ -40,9 +47,7 @@ public class BanGiaoController extends HttpServlet {
                 case "detail": {
                     int id=id(req,"id"); Map<String,Object> receipt=dao.receipt(id);
                     if(receipt==null){res.sendError(404,"Phiếu không tồn tại.");return;}
-                    req.setAttribute("receipt",receipt); var lines=dao.lines(id); req.setAttribute("lines",lines); req.setAttribute("events",dao.events(id,0));
-                    req.setAttribute("holdingCount",lines.stream().filter(x->"DangHieuLuc".equals(x.get("CTCP_TrangThai"))).count());
-                    req.setAttribute("reviewCount",lines.stream().filter(x->x.get("CTCP_TrangThai")==null || Set.of("CanDoiSoat","MauThuan").contains(BanGiaoDAO.str(x,"CTCP_TrangThai")) || ("DangHieuLuc".equals(x.get("CTCP_TrangThai")) && !"DaCapPhat".equals(x.get("TS_TrangThai")))).count());
+                    prepareDetail(req, receipt, dao.detailLines(id), dao.events(id,0));
                     req.setAttribute("requestKey",UUID.randomUUID().toString()); view(req,res,"detail"); break;
                 }
                 case "return": case "transfer": case "incident": case "reconcile": {
@@ -64,6 +69,42 @@ public class BanGiaoController extends HttpServlet {
             }
         } catch(IllegalArgumentException e) { error(req,res,400,e.getMessage()); }
         catch(Exception e) { log("Không thể tải bàn giao",e);error(req,res,503,"Không thể tải dữ liệu. Vui lòng kiểm tra kết nối database và thử lại."); }
+    }
+
+    private void prepareDetail(HttpServletRequest req, Map<String,Object> receipt,
+            List<Map<String,Object>> lines, List<Map<String,Object>> events) {
+        receipt.put("createdText", displayUtc(receipt.get("CP_NgayLapUTC"), DISPLAY_TIME));
+        receipt.put("plannedText", displayDate(receipt.get("CP_NgayDuKien")));
+        receipt.put("actualText", displayDate(receipt.get("CP_NgayCapPhat")));
+        receipt.put("dueText", displayDate(receipt.get("CP_NgayTraDuKien")));
+        for (var line : lines) {
+            line.put("returnedText", displayDate(line.get("CTCP_NgayThuHoi")));
+            line.put("endedText", displayUtc(line.get("CTCP_KetThucUTC"), DISPLAY_DATE));
+        }
+        for (var event : events) {
+            event.put("timeText", displayUtc(event.get("SK_ThoiDiemUTC"), DISPLAY_TIME));
+        }
+        req.setAttribute("receipt", receipt);
+        req.setAttribute("lines", lines);
+        req.setAttribute("events", events);
+        req.setAttribute("holdingCount", lines.stream().filter(line -> BanGiaoDAO.number(line,"activeHolding")==1).count());
+        req.setAttribute("reviewCount", lines.stream().filter(line -> BanGiaoDAO.number(line,"needsReview")==1).count());
+        boolean returnReceipt = "ThuHoi".equals(receipt.get("CP_LoaiPhieu"));
+        req.setAttribute("returnedCount", lines.stream().filter(line ->
+                "DaThuHoi".equals(line.get("CTCP_TrangThai"))
+                        || (returnReceipt && "DaNhan".equals(line.get("CTCP_TrangThai")))).count());
+        req.setAttribute("transferredCount", lines.stream().filter(line -> "DaChuyenGiao".equals(line.get("CTCP_TrangThai"))).count());
+    }
+
+    private String displayDate(Object value) {
+        if (value instanceof java.sql.Date date) return date.toLocalDate().format(DISPLAY_DATE);
+        return value instanceof LocalDate date ? date.format(DISPLAY_DATE) : "";
+    }
+
+    private String displayUtc(Object value, DateTimeFormatter format) {
+        LocalDateTime utc = value instanceof LocalDateTime time ? time
+                : value instanceof java.sql.Timestamp stamp ? stamp.toInstant().atOffset(ZoneOffset.UTC).toLocalDateTime() : null;
+        return utc == null ? "" : utc.atOffset(ZoneOffset.UTC).atZoneSameInstant(DISPLAY_ZONE).format(format);
     }
 
     private void list(HttpServletRequest req,HttpServletResponse res) throws Exception {
@@ -192,7 +233,7 @@ public class BanGiaoController extends HttpServlet {
         var types=pairs("Giao","Giao tài sản","ThuHoi","Thu hồi","ChuyenGiao","Chuyển giao");
         var states=pairs("Nhap","Nháp","ChoXacNhan","Chờ xác nhận","DaBanGiao","Đã bàn giao","DaCapPhat","Đã cấp phát","DaThuHoi","Đã thu hồi","DaHuy","Đã hủy");
         var conditions=pairs("Tot","Tốt","Moi","Mới","Hong","Hư hỏng","Mat","Mất","ThieuPhuKien","Thiếu phụ kiện","CanBaoTri","Cần bảo trì");
-        var events=pairs("LuuNhap","Lưu nháp","LapNhap","Lập nháp","BanGiao","Xác nhận bàn giao","ThuHoi","Thu hồi","ChuyenGiao","Chuyển giao","DoiSoat","Đối soát","DoiSoatLichSu","Đối soát lịch sử","SuViec","Ghi nhận sự việc","GhiNhanTinhTrang","Ghi nhận tình trạng","HuyNhap","Hủy nháp","GuiXacNhan","Gửi xác nhận");
+        var events=pairs("LuuNhap","Lưu nháp","LapNhap","Lập phiếu nháp","BanGiao","Xác nhận bàn giao","ThuHoi","Thu hồi","ChuyenGiao","Chuyển giao","DoiSoat","Đối soát","DoiSoatLichSu","Đối soát lịch sử","SuViec","Ghi nhận sự việc","GhiNhanTinhTrang","Ghi nhận tình trạng","HuyNhap","Hủy nháp","GuiXacNhan","Gửi yêu cầu xác nhận","XacNhanGiao","Xác nhận bàn giao","XacNhanThuHoi","Xác nhận thu hồi");
         Map<String,String> labels=new LinkedHashMap<>();labels.putAll(types);labels.putAll(states);labels.putAll(conditions);labels.putAll(events);
         labels.putAll(pairs("CaNhan","Cá nhân","PhongBan","Phòng ban","DangHieuLuc","Đang giữ","DaChuyenGiao","Đã chuyển giao","ChoGiao","Chờ giao","DaNhan","Đã tiếp nhận","CanDoiSoat","Chưa xác minh","MauThuan","Còn mâu thuẫn","ChuaCapPhat","Chưa cấp phát","DaThanhLy","Đã thanh lý","ChoXuLy","Chờ xử lý","DaHoanThanh","Đã hoàn thành"));
         req.setAttribute("labels",labels);req.setAttribute("receiptTypes",types);req.setAttribute("receiptStates",states);req.setAttribute("conditions",conditions);req.setAttribute("eventTypes",events);

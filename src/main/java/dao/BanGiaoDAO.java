@@ -143,6 +143,18 @@ public class BanGiaoDAO {
         try(Connection c=connection()) { return query(c,"SELECT d.*,t.TS_MaTaiSan,t.TS_TenTaiSan,t.TS_TinhTrang,t.TS_TrangThai"
                 + " FROM tblchitietcapphat d JOIN tbltaisan t ON t.TS_ID=d.TS_ID WHERE d.CP_ID=? ORDER BY d.CTCP_ID",id); }
     }
+    public List<Map<String,Object>> detailLines(int id) throws Exception {
+        String sql = "SELECT d.*,t.TS_MaTaiSan,t.TS_TenTaiSan,t.TS_TinhTrang,t.TS_TrangThai,t.TS_DangQuanLy,"
+                + VALID + " activeHolding," + REVIEW + " needsReview," + blockingColumns()
+                + JOINS + " WHERE d.CP_ID=? ORDER BY d.CTCP_ID";
+        try (Connection conn = connection()) {
+            var lines = query(conn, sql, id);
+            for (var line : lines) {
+                line.put("canTransfer", number(line, "activeHolding") == 1 && physicalBlock(line).isEmpty());
+            }
+            return lines;
+        }
+    }
     public Map<String,Object> line(int id) throws Exception {
         try(Connection c=connection()) { return one(c,"SELECT d.*,p.CP_MaPhieu,p.CP_NguoiNhan,p.CP_NguoiNhanID,p.PB_ID,"
                 + "n.TK_HoTen nguoiHienTai,b.PB_TenPhongBan phongBan,t.TS_MaTaiSan,t.TS_TenTaiSan,t.TS_TrangThai,t.TS_TinhTrang"

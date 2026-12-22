@@ -1,0 +1,20 @@
+<%@ page pageEncoding="UTF-8" %>
+<c:choose>
+  <c:when test="${empty activityRows}"><p class="dash-empty">Không có hoạt động phù hợp bộ lọc.</p></c:when>
+  <c:otherwise>
+    <div class="table-responsive dash-table" role="region" aria-label="Hoạt động tài sản" tabindex="0">
+      <table class="table table-hover align-middle">
+        <thead><tr><th scope="col">Mã tài sản</th><th scope="col">Tên tài sản</th><th scope="col">Nghiệp vụ</th><th scope="col">Phòng ban</th><th scope="col">Thời gian</th></tr></thead>
+        <tbody><c:forEach var="a" items="${activityRows}">
+          <tr>
+            <td><c:url var="assetUrl" value="/admin/taisan"><c:param name="action" value="detail" /><c:param name="id" value="${a.assetId()}" /></c:url><a href="<c:out value='${assetUrl}' />"><c:out value="${a.code()}" /></a></td>
+            <td><c:out value="${a.asset()}" /></td>
+            <td><a class="dash-activity" href="<c:out value='${pageContext.request.contextPath}${a.detail()}' />"><c:out value="${a.kind()}" /> <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></td>
+            <td><c:out value="${a.department()}" default="—" /></td>
+            <td class="text-nowrap"><fmt:parseDate value="${a.date()}" pattern="yyyy-MM-dd" var="operationDay" /><fmt:formatDate value="${operationDay}" pattern="dd/MM/yyyy" /></td>
+          </tr>
+        </c:forEach></tbody>
+      </table>
+    </div>
+  </c:otherwise>
+</c:choose>

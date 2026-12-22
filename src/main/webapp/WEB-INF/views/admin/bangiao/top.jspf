@@ -4,19 +4,33 @@
 <jsp:include page="/WEB-INF/views/admin/home/header.jsp" />
 <jsp:include page="/WEB-INF/views/admin/home/sidebar.jsp" />
 <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/bangiao.css">
-<main id="main" class="main bg-module">
+<c:if test="${not empty receipt}"><link rel="stylesheet" href="<c:url value='/assets/css/bangiao-detail.css' />"></c:if>
+<main id="main" class="main bg-module ${not empty receipt ? 'bg-receipt-detail' : ''}">
  <nav aria-label="Đường dẫn" class="bg-breadcrumb">
   <ol class="breadcrumb">
    <li class="breadcrumb-item"><a href="${pageContext.request.contextPath}/admin/home"><i class="bi bi-house-door" aria-hidden="true"></i> Trang chủ</a></li>
-   <li class="breadcrumb-item active" aria-current="page">Cấp phát và bàn giao</li>
+   <c:choose>
+    <c:when test="${not empty receipt}">
+     <li class="breadcrumb-item"><a href="${bgUrl}">Cấp phát và bàn giao</a></li>
+     <li class="breadcrumb-item active" aria-current="page">Chi tiết phiếu</li>
+    </c:when>
+    <c:otherwise><li class="breadcrumb-item active" aria-current="page">Cấp phát và bàn giao</li></c:otherwise>
+   </c:choose>
   </ol>
  </nav>
  <div class="pagetitle bg-page-heading">
   <div>
-   <h1><c:out value="${title}" default="Cấp phát và bàn giao" /></h1>
+   <h1><c:if test="${not empty receipt}"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> </c:if><c:out value="${title}" default="${not empty receipt ? 'Chi tiết phiếu cấp phát và bàn giao' : 'Cấp phát và bàn giao'}" /></h1>
+   <c:if test="${not empty receipt}"><p class="no-print">Theo dõi thông tin bàn giao, trách nhiệm quản lý tài sản và lịch sử xử lý.</p></c:if>
    <c:if test="${not empty tab}"><p>Theo dõi giao nhận, trách nhiệm hiện hành và lịch sử tài sản.</p></c:if>
   </div>
   <c:if test="${not empty tab}"><a class="btn btn-primary bg-create" href="${bgUrl}?action=new"><i class="bi bi-plus-lg" aria-hidden="true"></i> Lập phiếu giao</a></c:if>
+  <c:if test="${not empty receipt}">
+   <div class="bg-receipt-actions no-print">
+    <button type="button" class="btn btn-outline-primary" data-print><i class="bi bi-printer" aria-hidden="true"></i> In phiếu A4</button>
+    <a class="btn btn-primary" href="<c:out value='${sessionScope.bgBack}' default='${bgUrl}' />"><i class="bi bi-arrow-left" aria-hidden="true"></i> Danh sách phiếu</a>
+   </div>
+  </c:if>
  </div>
  <c:if test="${not empty sessionScope.bgSuccess}"><div class="alert alert-success" role="status"><c:out value="${sessionScope.bgSuccess}" /></div><c:remove var="bgSuccess" scope="session" /></c:if>
  <c:if test="${not empty error}"><div class="alert alert-danger" role="alert" id="form-error" tabindex="-1"><c:out value="${error}" /></div></c:if>

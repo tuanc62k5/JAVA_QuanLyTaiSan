@@ -1,0 +1,116 @@
+#main.bg-receipt-detail {
+  background: #f4f7fb;
+  font-family: Inter, "Open Sans", "Segoe UI", sans-serif;
+}
+.bg-receipt-detail .bg-page-heading h1 i,
+.bg-receipt-detail h2 > i,
+.bg-receipt-fields dt i { color: #2563eb; margin-right: 6px; }
+.bg-receipt-actions, .bg-receipt-row-actions, .bg-receipt-number {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.bg-receipt-detail .bg-receipt-actions .btn { min-height: 40px; white-space: nowrap; }
+.bg-draft-actions { margin: -4px 0 16px; }
+.bg-receipt-banner, .bg-detail-panel {
+  margin-bottom: 16px; border: 1px solid #e2e8f0; border-radius: 13px; min-width: 0;
+}
+.bg-receipt-banner {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px;
+  background: #eaf3ff; border-color: #cfe0fa;
+}
+.bg-receipt-detail h2 { color: #0f2652; font-size: 18px; font-weight: 700; margin: 0 0 12px; }
+.bg-receipt-banner h2 { color: #1d4ed8; margin-bottom: 3px; }
+.bg-receipt-identity { flex: 1; min-width: 0; }
+.bg-receipt-number { flex-wrap: nowrap; }
+.bg-receipt-number strong {
+  color: #0f172a; user-select: all; display: block; min-width: 0;
+  font-size: 17px; overflow-wrap: anywhere;
+}
+.bg-receipt-detail .bg-copy-code { min-height: 28px; padding: 2px 7px; }
+.bg-receipt-meta { text-align: right; }
+.bg-receipt-meta small { margin-top: 5px; }
+.bg-detail-icon {
+  width: 42px; height: 42px; display: inline-grid; place-items: center; font-size: 22px;
+  flex: none; border-radius: 11px;
+}
+.bg-detail-badge {
+  display: inline-block; padding: 4px 9px; border-radius: 999px;
+  font-size: 12px; font-weight: 650; line-height: 1.4;
+}
+.bg-tone-blue { background: #e6efff; color: #1d4ed8; }
+.bg-tone-green { background: #dcfce7; color: #166534; }
+.bg-tone-amber { background: #ffedd5; color: #9a3412; }
+.bg-tone-red { background: #fee2e2; color: #991b1b; }
+.bg-tone-purple { background: #ede9fe; color: #6d28d9; }
+.bg-tone-slate { background: #eef2f7; color: #334155; }
+.bg-receipt-overview {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px;
+}
+.bg-detail-panel { padding: 16px; background: #fff; box-shadow: 0 3px 10px rgb(15 23 42 / 6%); }
+.bg-receipt-fields { margin: 0; border-top: 1px solid #e2e8f0; }
+.bg-receipt-fields > div {
+  display: grid; grid-template-columns: minmax(155px, 44%) minmax(0, 1fr); gap: 10px;
+  border-bottom: 1px solid #e2e8f0; padding: 6px 0;
+}
+.bg-receipt-fields dt { font-weight: 600; }
+.bg-receipt-fields dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.bg-receipt-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.bg-receipt-metric {
+  display: flex; align-items: center; gap: 10px; padding: 12px;
+  border: 1px solid #e2e8f0; border-radius: 10px; font-size: 12px;
+}
+.bg-receipt-metric strong { display: block; font-size: 25px; line-height: 1.15; margin-top: 3px; }
+.bg-receipt-note { margin: 10px 0 0; color: #64748b; font-size: 12px; }
+.bg-receipt-scroll { position: relative; }
+.bg-receipt-assets table { min-width: 780px; font-size: 13px; }
+.bg-receipt-assets th { background: #eff4fb; white-space: nowrap; }
+.bg-receipt-assets td { overflow-wrap: anywhere; }
+.bg-asset-code { font-weight: 650; max-width: 175px; display: inline-block; }
+.bg-receipt-row-actions { gap: 4px; }
+.bg-receipt-detail .bg-receipt-row-actions .btn { min-height: 30px; padding: 4px 7px; white-space: nowrap; }
+.bg-review-label { color: #9a3412 !important; }
+.bg-receipt-timeline { list-style: none; margin: 0; padding: 2px 0 0; position: relative; }
+.bg-receipt-timeline::before { content: ""; position: absolute; left: 17px; top: 18px; bottom: 24px; width: 2px; background: #dbeafe; }
+.bg-receipt-timeline > li { position: relative; display: grid; grid-template-columns: 36px minmax(0,1fr); gap: 12px; margin: 0 0 12px; }
+.bg-receipt-timeline > li:last-child { margin-bottom: 0; }
+.bg-receipt-timeline .bg-detail-icon { width: 36px; height: 36px; font-size: 18px; border-radius: 50%; margin-top: 6px; border: 2px solid #fff; }
+.bg-receipt-event { padding: 10px 12px; border-radius: 9px; color: #0f172a; overflow-wrap: anywhere; }
+.bg-receipt-event.bg-tone-green { background: #edf9f0; }
+.bg-receipt-event.bg-tone-red { background: #fff3f3; }
+.bg-receipt-event.bg-tone-slate { background: #f3f6fb; }
+.bg-event-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+.bg-event-heading h3 { font-size: 14px; font-weight: 700; margin: 0; }
+.bg-event-heading > span, .bg-receipt-event p { color: #475569; font-size: 12px; }
+.bg-receipt-event p { margin: 3px 0 0; white-space: pre-wrap; }
+.bg-receipt-event details { margin-top: 5px; font-size: 12px; }
+.bg-receipt-event summary { color: #1d4ed8; cursor: pointer; }
+.bg-event-diff { margin: 6px 0 0; table-layout: fixed; overflow-wrap: anywhere; }
+.bg-event-diff th:first-child { width: 30%; }
+.bg-event-diff td, .bg-event-diff pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.bg-event-diff pre { font: inherit; margin: 0; }
+@media (max-width: 991px) {
+  .bg-receipt-overview { grid-template-columns: minmax(0,1fr); gap: 0; }
+}
+@media (max-width: 575px) {
+  .bg-receipt-banner { flex-wrap: wrap; gap: 9px; }
+  .bg-receipt-meta { flex-basis: 100%; text-align: left; }
+  .bg-receipt-number strong { font-size: 14px; }
+  .bg-detail-panel { padding: 12px; }
+  .bg-receipt-fields > div { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .bg-receipt-metric { gap: 6px; padding: 8px; }
+  .bg-receipt-metric .bg-detail-icon { width: 30px; height: 30px; font-size: 16px; }
+  .bg-receipt-timeline > li { gap: 6px; }
+}
+@media print {
+  @page { size: A4; margin: 12mm; }
+  #main.bg-receipt-detail { background: #fff; min-height: 0; font-size: 10pt; margin: 0; padding: 0; }
+  .bg-receipt-detail .bg-receipt-overview { display: block; }
+  .bg-receipt-detail .bg-receipt-number strong { font-size: 12pt; white-space: normal; overflow: visible; }
+  .bg-receipt-detail .bg-receipt-assets table { min-width: 0; width: 100%; table-layout: fixed; font-size: 8pt; }
+  .bg-receipt-detail .bg-receipt-assets th, .bg-receipt-detail .bg-receipt-assets td { white-space: normal; overflow-wrap: anywhere; padding: 4pt 3pt; }
+  .bg-receipt-detail .bg-receipt-assets thead { display: table-header-group; }
+  .bg-receipt-detail .bg-receipt-assets tr { break-inside: avoid; }
+  .bg-receipt-detail .bg-receipt-scroll { overflow: visible; }
+  .bg-receipt-detail .bg-detail-panel { box-shadow: none; padding: 8pt; }
+  .bg-receipt-detail .bg-receipt-banner { break-inside: avoid; }
+  .bg-receipt-detail .bg-detail-badge { padding: 0; font-size: inherit; color: #000; background: transparent; }
+}

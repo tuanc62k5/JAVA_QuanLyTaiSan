@@ -1,0 +1,41 @@
+<%@ page pageEncoding="UTF-8" %>
+<section class="dash-card dash-panel">
+  <div class="dash-section-heading">
+    <h2>${mode == 'activities' ? 'Hoạt động trong kỳ' : mode == 'inventory' ? 'Đợt kiểm kê chưa hoàn thành' : 'Tài sản theo chỉ số đã chọn'}</h2>
+    <a href="<c:out value='${filtered}' />">Về tổng quan</a>
+  </div>
+  <p><c:out value="${departmentName}" /></p>
+  <c:choose>
+    <c:when test="${mode == 'activities'}">
+      <c:set var="activityRows" value="${rows}" />
+      <%@ include file="dashboard-activities.jspf" %>
+    </c:when>
+    <c:when test="${empty rows}"><p class="dash-empty">Không có bản ghi phù hợp.</p></c:when>
+    <c:otherwise>
+      <div class="table-responsive dash-table" role="region" aria-label="Kết quả thống kê" tabindex="0">
+        <table class="table table-hover align-middle">
+          <thead><tr><th scope="col">Mã</th><th scope="col">Tên</th><th scope="col">Phòng ban</th><th scope="col">Trạng thái</th><th scope="col">${mode == 'assets' ? 'Nguyên giá' : 'Ngày kiểm kê'}</th></tr></thead>
+          <tbody><c:forEach var="r" items="${rows}">
+            <c:url var="detail" value="${mode == 'assets' ? '/admin/taisan' : '/admin/kiemke'}"><c:param name="action" value="detail" /><c:param name="id" value="${r.id()}" /></c:url>
+            <tr>
+              <td><a href="<c:out value='${detail}' />"><c:out value="${r.code()}" /></a></td>
+              <td><c:out value="${r.name()}" /></td>
+              <td><c:out value="${r.department()}" default="—" /></td>
+              <td><c:out value="${r.state()}" /></td>
+              <td><c:choose><c:when test="${mode == 'assets'}"><fmt:formatNumber value="${r.value()}" /> ₫</c:when><c:otherwise><fmt:parseDate value="${r.date()}" pattern="yyyy-MM-dd" var="inventoryDay" /><fmt:formatDate value="${inventoryDay}" pattern="dd/MM/yyyy" /></c:otherwise></c:choose></td>
+            </tr>
+          </c:forEach></tbody>
+        </table>
+      </div>
+    </c:otherwise>
+  </c:choose>
+  <c:if test="${pageNumber gt 1 or hasNext}">
+    <nav class="dash-pagination" aria-label="Phân trang">
+      <c:forEach var="targetPage" items="${[pageNumber-1,pageNumber+1]}">
+        <c:if test="${(targetPage lt pageNumber and pageNumber gt 1) or (targetPage gt pageNumber and hasNext)}">
+          <a class="btn btn-outline-primary" href="<c:out value='${filtered}' />&amp;action=${mode}&amp;key=${selectedKey}&amp;unassigned=${unassigned ? '1' : ''}&amp;page=${targetPage}">${targetPage lt pageNumber ? 'Trang trước' : 'Trang sau'}</a>
+        </c:if>
+      </c:forEach>
+    </nav>
+  </c:if>
+</section>
